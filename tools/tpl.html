@@ -1,0 +1,310 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Jua;src:url(fonts/Jua-Regular.ttf)}
+@font-face{font-family:Gaegu;src:url(fonts/Gaegu-Bold.ttf)}
+@font-face{font-family:BHS;src:url(fonts/BlackHanSans-Regular.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:"Noto Sans CJK KR",sans-serif}
+#root{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#sky{inset:0}
+#sun{width:420px;height:420px;border-radius:50%;left:750px;background:radial-gradient(circle,#fff6d8 0%,#ffd77a 38%,rgba(255,170,80,.55) 55%,rgba(255,140,60,0) 72%)}
+#rays{left:-1040px;top:-1460px;width:4000px;height:4000px;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(255,236,190,.16) 0deg 6deg,rgba(255,236,190,0) 6deg 18deg);
+ -webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 25%,transparent 55%)}
+#hill{left:0;bottom:0;width:1920px;height:420px}
+#photo{left:0;top:0;transform-origin:50% 50%;border-radius:6px}
+#photo img{width:100%;height:100%;display:block;border-radius:4px}
+.lab{left:0;top:0;white-space:nowrap;font-family:Jua;font-size:58px;color:#3b2414;background:#fffdf6;
+ padding:10px 34px 10px 22px;border-radius:60px;border:6px solid #e8473c;box-shadow:0 14px 30px rgba(0,0,0,.35);transform-origin:0 50%}
+.lab .em{font-family:"Noto Color Emoji";font-size:50px;margin-right:12px;vertical-align:-4px}
+.lab .no{display:inline-block;background:#e8473c;color:#fff;font-size:34px;width:52px;height:52px;line-height:54px;text-align:center;border-radius:50%;margin-right:14px;vertical-align:6px}
+#thanks{inset:0}
+#warm{inset:0;background:radial-gradient(circle at 30% 60%,#fff4e4 0%,#ffe2cf 45%,#ffc2b4 100%)}
+#wrays{left:-1600px;top:-1400px;width:4000px;height:4000px;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.35) 0deg 7deg,rgba(255,255,255,0) 7deg 20deg);
+ -webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.5) 30%,transparent 60%)}
+#avatar{z-index:2;left:0;top:0;height:820px;transform-origin:50% 100%;filter:drop-shadow(0 26px 30px rgba(120,40,20,.35))}
+#shadow{z-index:2;width:380px;height:60px;border-radius:50%;background:radial-gradient(ellipse,rgba(120,50,30,.35),transparent 70%)}
+#card{left:760px;top:120px;width:1040px;background:#fffdf8;border-radius:28px;box-shadow:0 30px 60px rgba(140,50,30,.28);padding:0 0 40px;transform-origin:50% 0;overflow:hidden}
+#card .ban{background:#e23a3a;color:#fff;font-family:Jua;font-size:58px;text-align:center;padding:22px 0 18px;white-space:nowrap}
+#card .row{display:flex;align-items:center;margin:34px 60px 0;font-family:Jua;font-size:86px;color:#2b1a12;white-space:nowrap}
+#card .num{width:84px;height:84px;border:5px solid #e23a3a;color:#e23a3a;font-size:56px;display:flex;align-items:center;justify-content:center;margin-right:34px;border-radius:12px;flex:none}
+#card .dot{color:#e23a3a;margin:0 22px}
+#big{left:760px;width:1040px;top:640px;text-align:center;white-space:nowrap;font-family:BHS;font-size:150px;color:#e23a3a;
+ -webkit-text-stroke:0;text-shadow:0 6px 0 #fff,0 -6px 0 #fff,6px 0 0 #fff,-6px 0 0 #fff,5px 5px 0 #fff,-5px 5px 0 #fff,5px -5px 0 #fff,-5px -5px 0 #fff,0 18px 30px rgba(150,30,20,.35)}
+#bubble{z-index:3;left:0;top:0;background:#fff;border-radius:40px;padding:14px 30px;font-family:"Noto Color Emoji";font-size:56px;box-shadow:0 10px 24px rgba(0,0,0,.18);white-space:nowrap}
+#bubble:after{content:"";position:absolute;left:40px;bottom:-22px;border:14px solid transparent;border-top:18px solid #fff}
+#fx{left:0;top:0}
+#title{left:0;width:1920px;top:330px;text-align:center;white-space:nowrap;font-family:"Noto Serif CJK KR";font-weight:900;font-size:140px;color:#fff;transform-origin:50% 50%}
+#title span{display:inline-block}
+#title .g{color:#ffd77a}
+#kick{left:72px;top:56px;white-space:nowrap;font-family:Jua;font-size:40px;color:#fff;background:rgba(226,58,58,.92);padding:10px 30px 8px;border-radius:40px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+#cnt{right:72px;top:56px;white-space:nowrap;font-family:BHS;font-size:44px;color:#fff;background:rgba(30,20,10,.55);padding:8px 28px;border-radius:40px}
+#out1{left:0;width:1920px;top:110px;text-align:center;white-space:nowrap;line-height:1.12;font-family:BHS;font-size:104px;color:#fff;
+ text-shadow:0 8px 0 #c8352f,0 20px 40px rgba(120,20,10,.45)}
+#end{left:0;width:1920px;top:0;height:1080px}
+#end .a{position:absolute;left:0;width:1920px;top:380px;text-align:center;font-family:Jua;font-size:64px;color:#7a3a28;white-space:nowrap}
+#end .b{position:absolute;left:0;width:1920px;top:470px;text-align:center;font-family:BHS;font-size:170px;color:#e23a3a;white-space:nowrap;text-shadow:0 14px 30px rgba(150,30,20,.25)}
+#end .c{position:absolute;left:0;width:1920px;top:700px;text-align:center;font-family:Jua;font-size:46px;color:#9b5a44;white-space:nowrap}
+#sub{left:50%;bottom:58px;transform:translateX(-50%);white-space:nowrap;background:rgba(20,12,8,.72);color:#fff;font-weight:700;font-size:50px;padding:14px 44px 16px;border-radius:18px;letter-spacing:-.5px}
+#flash{inset:0;background:#fff;pointer-events:none}
+#fade{inset:0;background:#fff8f0}
+#vig{inset:0;background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.28) 100%)}
+#vbg{inset:0;background:radial-gradient(ellipse at 60% 45%,#fffaf0 0%,#fbe9c6 45%,#efc98e 100%)}
+#vrays{left:-840px;top:-1460px;width:4000px;height:4000px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.45) 0deg 6deg,rgba(255,255,255,0) 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.5) 28%,transparent 55%)}
+#vbadge{left:1120px;top:170px;transform-origin:50% 50%;white-space:nowrap;font-family:Jua;font-size:52px;color:#fff;background:#c7362f;padding:12px 40px 8px;border-radius:50px;box-shadow:0 12px 26px rgba(150,40,20,.3)}
+.vl{position:absolute;left:420px;width:1400px;text-align:center;white-space:nowrap;font-family:"Noto Serif CJK KR";font-weight:900;font-size:78px;color:#4a2614;letter-spacing:-1px}
+.vl span{display:inline-block}
+.vl .hl{color:#c7362f}
+#vline{left:620px;width:1000px;height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,#d9a440,transparent)}
+#vfoot{left:420px;width:1400px;top:905px;text-align:center;white-space:nowrap;font-family:Jua;font-size:40px;color:#8a5236}
+#bless{inset:0;z-index:1}
+#bbg{inset:0;background:radial-gradient(circle at 60% 45%,#fffef6 0%,#fff1c2 40%,#ffc9a0 100%)}
+#brays{left:-840px;top:-1460px;width:4000px;height:4000px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.6) 0deg 5deg,rgba(255,255,255,0) 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.5) 30%,transparent 60%)}
+.bl{position:absolute;left:400px;width:1440px;text-align:center;white-space:nowrap;font-family:BHS;font-size:170px;line-height:1;color:#e23a3a;
+ text-shadow:0 7px 0 #fff,0 -7px 0 #fff,7px 0 0 #fff,-7px 0 0 #fff,6px 6px 0 #fff,-6px 6px 0 #fff,6px -6px 0 #fff,-6px -6px 0 #fff,0 24px 40px rgba(200,80,30,.35)}
+.bl span{display:inline-block}
+#bl2{color:#f0a020}
+</style></head><body><div id=root>
+<div id=sky class=abs></div><div id=rays class=abs></div><div id=sun class=abs></div>
+<svg id=hill class=abs viewBox="0 0 1920 420"><path id=hillp fill="#1b1430" d="M0 300 C300 240 560 250 800 280 C1000 300 1160 230 1400 250 C1620 268 1780 300 1920 290 L1920 420 L0 420Z"/>
+<g fill="#1b1430" transform="translate(1290 140)"><rect x="40" y="70" width="120" height="80"/><path d="M30 75 L100 20 L170 75Z"/><rect x="88" y="-40" width="24" height="70"/><rect x="96" y="-70" width="8" height="40"/><rect x="84" y="-58" width="32" height="8"/><rect x="88" y="100" width="24" height="50" fill="#ffcf7a"/></g></svg>
+<img id=bgb class=abs src="bgblur.jpg" style="left:0;top:0;width:1920px;height:1080px"><div id=photo class=abs><img src="meal.png"></div>
+<div id=labs></div>
+<div id=thanks class=abs><div id=warm class=abs></div><div id=wrays class=abs></div><canvas id=fx2 class=abs width=1920 height=1080 style="left:0;top:0"></canvas>
+ <div id=shadow class=abs></div><img id=avatar class=abs src="avatar_cut.png">
+ <div id=bubble class=abs>💖🙏</div>
+ <div id=card class=abs><div class=ban id=ban></div>
+  <div class=row id=r1><div class=num>1</div><span id=n1a></span><span class=dot id=n1d>·</span><span id=n1b></span></div>
+  <div class=row id=r2><div class=num>2</div><span id=r2t></span></div></div>
+ <div id=big class=abs>정말 감사합니다!</div>
+ <img id=mini class=abs src="meal.png" style="left:1200px;top:350px;height:500px;border:14px solid #fff;border-radius:8px;box-shadow:0 30px 60px rgba(120,40,20,.35);transform-origin:50% 50%"><div id=out1 class=abs></div>
+ <div id=verse class=abs style="inset:0;z-index:1"><div id=vbg class=abs></div><div id=vrays class=abs></div><div id=vbadge class=abs></div><div id=vl1 class=vl style="top:300px"></div><div id=vl2 class=vl style="top:410px"></div><div id=vline class=abs style="top:548px"></div><div id=vl3 class=vl style="top:600px"></div><div id=vl4 class=vl style="top:710px"></div><div id=vfoot class=abs></div></div>
+ <div id=bless class=abs><div id=bbg class=abs></div><div id=brays class=abs></div><div id=bl1 class=bl style="top:300px"></div><div id=bl2 class=bl style="top:500px"></div></div>
+ <div id=end class=abs style="display:none"><div class=a>새벽을 깨운 따뜻한 섬김</div><div class=b>감사합니다</div><div class=c>충신교회 아침잔치 · 2026. 10. 6</div></div>
+</div>
+<canvas id=fx class=abs width=1920 height=1080></canvas>
+<div id=title class=abs></div>
+<div id=kick class=abs></div>
+<div id=cnt class=abs>MENU 1/4</div>
+<div id=vig class=abs></div>
+<div id=sub class=abs></div>
+<div id=flash class=abs></div><div id=fade class=abs></div>
+</div>
+<script>
+const TL=__TL__;
+const CFG=__CFG__;
+const SC=id=>TL.find(s=>s.id==id);
+const LT=(id,i)=>SC(id).lines[i].t, LE=(id,i)=>SC(id).lines[i].e;
+const TOTAL=TL[TL.length-1].end; window.TOTAL=TOTAL;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const P=(t,a,b)=>cl((t-a)/(b-a),0,1);
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eback=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const L=(a,b,p)=>a+(b-a)*p;
+const win=(t,a,b,fi,fo)=>Math.min(P(t,a,a+fi),1-P(t,b-fo,b));
+const R=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+const $=id=>document.getElementById(id);
+const lerpC=(c1,c2,p)=>c1.map((v,i)=>Math.round(L(v,c2[i],p)));
+const rgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
+
+// title chars
+const TT="새벽기도 후의 아침"; $('title').innerHTML=[...TT].map((c,i)=>`<span class="${i>=7?'g':''}">${c==' '?'&nbsp;':c}</span>`).join('');
+const tch=[...$('title').children];
+
+// menu labels
+const DISH=CFG.dishes;
+DISH.forEach((d,i)=>{const e=document.createElement('div');e.className='lab abs';e.id='lab'+i;e.innerHTML=`<span class=no>${i+1}</span><span class=em>${d.em}</span>${d.n}`;$('labs').appendChild(e)});
+
+const M0=LT('menu',0);
+const DT=CFG.dt.map(x=>M0+x);   // dish word onsets
+const T_I=SC('menu').start, T_T=SC('thanks').start, T_O=SC('outro').start;
+// photo states: [cx,cy,s,rot,frame]
+const HW=CFG.img[0]/2,HH=CFG.img[1]/2;
+$('photo').style.width=CFG.img[0]+'px'; $('photo').style.height=CFG.img[1]+'px';
+$('ban').textContent=CFG.ban; $('n1a').textContent=CFG.names[0]; $('n1b').textContent=CFG.names[1]||''; if(!CFG.names[1]) $('n1d').style.display='none';
+if(CFG.row2){$('r2t').textContent=CFG.row2}else{$('r2').style.display='none'}
+$('out1').innerHTML=CFG.outro; $('vbadge').textContent='📖 '+CFG.verse.ref; $('vfoot').textContent=CFG.verse.foot; $('kick').textContent=CFG.kick;
+const AVR=CFG.avatar[0]/CFG.avatar[1];
+function camOn(px,py,X,Y,s){let cx=X-(px-HW)*s, cy=Y-(py-HH)*s; cx=cl(cx,1920-HW*s,HW*s); cy=cl(cy,1080-HH*s,HH*s); return [cx,cy,s,0,0]}
+const ST={
+ hide:[960,1700,0.5,6,1],
+ card:[960,650,Math.min(0.55,560/CFG.img[1],700/CFG.img[0]),-3,1],
+ full:[960,540,Math.min(1080/CFG.img[1],1920/CFG.img[0])*0.98,0,0],
+ full2:[960,560,Math.min(1080/CFG.img[1],1920/CFG.img[0])*1.08,0,0],
+ d0:camOn(...CFG.dishes[0].p,...CFG.dishes[0].cam),
+ d1:camOn(...CFG.dishes[1].p,...CFG.dishes[1].cam),
+ d2:camOn(...CFG.dishes[2].p,...CFG.dishes[2].cam),
+ d3:camOn(...CFG.dishes[3].p,...CFG.dishes[3].cam),
+ names:camOn(...CFG.nameCard,960,520,2.0),
+};
+const KF=[[0,'hide'],[LT('intro',1)-0.15,'hide'],[LT('intro',1)+0.75,'card'],[T_I-0.25,'card'],[T_I+0.35,'full'],[DT[0]-0.25,'full'],[DT[0]+0.3,'d0'],
+ [DT[1]-0.25,'d0'],[DT[1]+0.3,'d1'],[DT[2]-0.25,'d1'],[DT[2]+0.3,'d2'],[DT[3]-0.25,'d2'],[DT[3]+0.3,'d3'],[LE('menu',0)-0.35,'d3'],[LE('menu',0)+0.5,'full'],[LE('menu',1)-0.6,'full2'],[LE('menu',1)+0.35,'names']];
+function photoState(t){
+ let a=KF[0],b=KF[0];
+ for(let i=0;i<KF.length-1;i++){ if(t>=KF[i][0]){a=KF[i];b=KF[i+1]} }
+ if(t>=KF[KF.length-1][0]) return [...ST[KF[KF.length-1][1]]];
+ const sa=ST[a[1]],sb=ST[b[1]]; let p=P(t,a[0],b[0]);
+ const isEnter=a[1]=='hide'; p=isEnter?eback(p):eio(p);
+ const s=Math.exp(L(Math.log(sa[2]),Math.log(sb[2]),isEnter?cl(p,0,1.2):p));
+ return [L(sa[0],sb[0],p),L(sa[1],sb[1],p),s,L(sa[3],sb[3],p),L(sa[4],sb[4],cl(p,0,1))];
+}
+function heart(ctx,x,y,s,rot,col,al){ctx.save();ctx.globalAlpha=al;ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s/32,s/32);ctx.fillStyle=col;ctx.beginPath();
+ ctx.moveTo(0,10);ctx.bezierCurveTo(-26,-8,-14,-30,0,-16);ctx.bezierCurveTo(14,-30,26,-8,0,10);ctx.fill();ctx.restore()}
+function star(ctx,x,y,r,al,col){ctx.save();ctx.globalAlpha=al;ctx.fillStyle=col;ctx.translate(x,y);ctx.beginPath();
+ for(let k=0;k<8;k++){const rr=k%2?r*.28:r;const a=k*Math.PI/4;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.fill();ctx.restore()}
+const HC=['#ff5a6e','#ff8fa3','#e23a3a','#ffb3c1','#ff7b54'];
+
+[['bl1',CFG.bless?CFG.bless[0]:'God Bless'],['bl2',CFG.bless?CFG.bless[1]:'All of You!']].forEach(([id,txt])=>{$(id).innerHTML=[...txt].map(c=>`<span>${c==' '?'&nbsp;':c}</span>`).join('')});
+if(CFG.r1wrap){$('r1').style.flexWrap='wrap';$('n1d').style.display='none';$('n1b').style.flexBasis='100%';$('n1b').style.paddingLeft='118px';$('n1b').style.marginTop='14px';$('n1b').style.transformOrigin='118px 50%';}
+const VT=CFG.verse.lines.map((x,i)=>['vl'+(i+1),x[0],x[1]]);
+VT.forEach(([id,txt,hl])=>{let h='';const mark=new Array(txt.length).fill(false);hl.forEach(w=>{let i=txt.indexOf(w);while(i>=0){for(let k=0;k<w.length;k++)mark[i+k]=true;i=txt.indexOf(w,i+1)}});
+ [...txt].forEach((c,i)=>{h+=`<span class="${mark[i]?'hl':''}">${c==' '?'&nbsp;':c}</span>`});$(id).innerHTML=h});
+window.setTime=function(t){
+ // ---------- intro sky
+ const dawn=eio(P(t,0,4.2));
+ const top=lerpC([10,16,46],[90,130,200],dawn), bot=lerpC([40,30,80],[255,190,120],dawn);
+ $('sky').style.background=`linear-gradient(${rgb(top)},${rgb(bot)})`;
+ const sy=L(1040,560,eo(P(t,0.2,4.5)));
+ $('sun').style.top=(sy-210)+'px'; $('sun').style.transform=`scale(${1+0.04*Math.sin(t*3)})`;
+ $('rays').style.top=(sy-2000)+'px'; $('rays').style.opacity=dawn; $('rays').style.transform=`rotate(${t*6}deg)`;
+ $('hillp').setAttribute('fill',rgb(lerpC([27,20,48],[92,58,70],dawn)));
+ const introOn=t<T_I+0.6; ['sky','rays','sun','hill'].forEach(id=>$(id).style.display=introOn?'block':'none');
+ // title
+ const tUp=eio(P(t,LT('intro',1)-0.2,LT('intro',1)+0.6));
+ tch.forEach((c,i)=>{const p=P(t,LT('intro',0)-0.15+i*0.07,LT('intro',0)+0.4+i*0.07);const e=eback(p);
+  c.style.opacity=cl(p*3,0,1); c.style.transform=`translateY(${(1-e)*90}px) scale(${0.3+0.7*e}) rotate(${(1-p)*(i%2?12:-12)}deg)`});
+ $('title').style.transform=`translateY(${-tUp*240}px) scale(${1-0.42*tUp})`;
+ $('title').style.opacity=1-P(t,T_I-0.3,T_I+0.1);
+ $('title').style.display=t<T_I+0.2?'block':'none';
+ // ---------- photo
+ const ps=photoState(t);
+ const ph=$('photo');
+ ph.style.transform=`translate(${ps[0]-HW}px,${ps[1]-HH}px) rotate(${ps[3]}deg) scale(${ps[2]})`;
+ ph.style.boxShadow=`0 0 0 ${14*ps[4]}px #fff, 0 ${40*ps[4]}px ${80*ps[4]}px rgba(0,0,0,${.45*ps[4]})`;
+ ph.style.display=(t<T_T+0.8)?'block':'none';
+ $('bgb').style.display=(t>T_I-0.6&&t<T_T+0.8)?'block':'none'; $('bgb').style.opacity=P(t,T_I-0.6,T_I+0.2); $('bgb').style.transform=`scale(${1.05+0.03*Math.sin(t*0.7)})`;
+ // steam-ish breathing on menu
+ // ---------- labels
+ DISH.forEach((d,i)=>{const e=$('lab'+i);const p=P(t,DT[i]+0.15,DT[i]+0.6);
+  const sx=ps[0]+(d.p[0]-HW)*ps[2], sy2=ps[1]+(d.p[1]-HH)*ps[2];
+  const k=ps[2]/2.35; const k2=cl(k,0.55,1);
+  const x=sx+d.d[0]*k, y=sy2+d.d[1]*k;
+  const fin=P(t,LE('menu',0)-0.3,LE('menu',0)+0.45);
+  e.style.display=(p>0&&t<T_T+0.1)?'block':'none';
+  const nxt=i<3?DT[i+1]:1e9; const hideP=P(t,nxt-0.3,nxt-0.05)*(1-fin);
+  const re=P(t,LT('menu',1)+i*0.18,LT('menu',1)+0.4+i*0.18)*(1-P(t,LE('menu',1)-0.8,LE('menu',1)-0.45));
+  e.style.opacity=Math.max(cl(p*4,0,1)*(1-hideP)*(1-P(t,LE('menu',0)-0.1,LE('menu',0)+0.3)), re);
+  e.style.transform=`translate(${x}px,${y}px) scale(${eback(p)*k2}) rotate(${(1-p)*-8+Math.sin(t*2+i)*1.2}deg)`});
+ const ci=DT.filter(x=>t>=x).length; $('cnt').textContent=`MENU ${Math.max(1,ci)}/4`;
+ $('cnt').style.opacity=win(t,M0-0.2,T_T,0.3,0.3);
+ // ---------- thanks container (circle wipe)
+ const wp=eio(P(t,T_T-0.15,T_T+0.55));
+ $('thanks').style.display=t>T_T-0.2?'block':'none';
+ $('thanks').style.clipPath=`circle(${wp*1300}px at 960px 540px)`;
+ $('wrays').style.transform=`rotate(${t*8}deg)`;
+ // avatar
+ const ain=eback(P(t,T_T+0.1,T_T+0.85));
+ const bow=Math.sin(Math.PI*P(t,LT('thanks',CFG.bigIdx)-0.05,LT('thanks',CFG.bigIdx)+1.1))*14;
+ const op=eio(P(t,T_O-0.1,T_O+0.7));  // outro move
+ const ax=L(L(-700,250,ain),110,op), ay=L(180,330,op), ah=L(820,560,op);
+ const jumpT=t-(TL.find(s=>s.id=='bless')?LT('bless',0):1e9); const jump=(jumpT>0&&jumpT<1.6)?-Math.abs(Math.sin(jumpT*Math.PI*2.5))*60*(1-jumpT/1.6):0;
+ const bob=Math.sin(t*3.2)*10+jump/(1-0.0001);
+ const av=$('avatar'); const aw=ah*AVR;
+ av.style.height=ah+'px'; av.style.transform=`translate(${ax+(380-aw)/2}px,${ay+bob*(1-op)+jump*op}px) rotate(${bow+Math.sin(t*2.2)*1.5}deg)`;
+ const sh=$('shadow'); sh.style.transform=`translate(${ax+(380-aw)/2+aw/2-190}px,${ay+ah-34}px) scale(${L(1,0.7,op)})`;
+ // bubble
+ const bp=P(t,LT('thanks',CFG.bigIdx)+0.1,LT('thanks',CFG.bigIdx)+0.5);
+ const bb=$('bubble'); bb.style.display=(bp>0&&t<T_O+0.3)?'block':'none';
+ bb.style.transform=`translate(${ax+(380-aw)/2+aw*0.72}px,${ay-30+bob}px) scale(${eback(bp)})`; bb.style.transformOrigin='20px 100%';
+ bb.style.opacity=1-P(t,T_O-0.1,T_O+0.2);
+ // card
+ const cin=eback(P(t,T_T+0.35,T_T+1.05));
+ const cshrink=eio(P(t,LT('thanks',CFG.bigIdx)-0.3,LT('thanks',CFG.bigIdx)+0.2));
+ const cout=eio(P(t,T_O-0.1,T_O+0.5));
+ $('card').style.transform=`translate(${(1-cin)*1200+cout*1300}px,${-cshrink*10}px) scale(${1-0.12*cshrink}) rotate(${(1-cin)*8}deg)`;
+ const NT=CFG.nameT; let r1,r1b,r2; r1=P(t,LT('thanks',NT[0])+NT[1],LT('thanks',NT[0])+NT[1]+0.5), r1b=P(t,LT('thanks',NT[0])+NT[2],LT('thanks',NT[0])+NT[2]+0.5), r2=CFG.row2?P(t,LT('thanks',CFG.row2Line)-0.05,LT('thanks',CFG.row2Line)+0.4):0;
+ $('r1').style.opacity=cl(r1*3,0,1); $('r1').style.transform=`translateX(${(1-eo(r1))*-80}px)`;
+ $('n1a').style.color=r1>0&&r1<1?'#e23a3a':''; $('n1b').style.opacity=cl(r1b*3,0,1); $('n1d').style.opacity=cl(r1b*3,0,1);
+ $('n1b').style.display='inline-block'; $('n1b').style.transform=`scale(${eback(r1b)})`;
+ $('r2').style.opacity=cl(r2*3,0,1); $('r2').style.transform=`scale(${L(1.6,1,eback(r2))})`; $('r2').style.transformOrigin='0 50%';
+ // big thanks
+ const gp=P(t,LT('thanks',CFG.bigIdx)-0.05,LT('thanks',CFG.bigIdx)+0.45);
+ const g=$('big'); g.style.opacity=cl(gp*4,0,1)*(1-P(t,T_O-0.15,T_O+0.2));
+ const pulse=1+0.035*Math.sin((t-LT('thanks',CFG.bigIdx))*9)*P(t,LT('thanks',CFG.bigIdx)+0.45,LT('thanks',CFG.bigIdx)+0.6);
+ g.style.transform=`scale(${L(2.6,1,eback(gp))*pulse}) rotate(${(1-gp)*-10}deg)`;
+ // outro texts
+ const o1=P(t,LT('outro',0)-0.1,LT('outro',0)+0.45);
+ const T_END=LE('outro',0)+0.5;
+ $('out1').style.opacity=cl(o1*3,0,1)*(1-P(t,T_END-0.1,T_END+0.3));
+ $('out1').style.transform=`translateY(${(1-eback(o1))*120}px) scale(${L(0.6,1,eback(o1))})`;
+ const mp=P(t,T_O+0.15,T_O+0.85), mo=eio(P(t,T_END-0.2,T_END+0.3));
+ $('mini').style.opacity=cl(mp*3,0,1)*(1-mo);
+ $('mini').style.transform=`translate(${(1-eback(mp))*900+mo*200}px,${mo*80}px) rotate(${L(14,3,eo(mp))+Math.sin(t*1.5)}deg) scale(${(1+0.04*P(t,T_O,T_END))*(1-0.3*mo)})`;
+ const ep=P(t,T_END,T_END+0.6);
+ $('end').style.opacity=cl(ep*3,0,1);
+ $('end').querySelector('.b').style.transform=`scale(${L(0.3,1,eback(ep))})`;
+ $('end').querySelector('.a').style.transform=`translateY(${(1-eo(P(t,T_END+0.2,T_END+0.8)))*40}px)`; $('end').querySelector('.a').style.opacity=P(t,T_END+0.2,T_END+0.6);
+ $('end').querySelector('.c').style.opacity=P(t,T_END+0.5,T_END+0.9);
+ // move avatar aside at end
+ // ---------- verse
+ const T_V=SC('verse').start;
+ const vp=eio(P(t,T_V-0.3,T_V+0.6));
+ const vv=$('verse'); vv.style.display=t>T_V-0.35?'block':'none'; vv.style.opacity=vp;
+ $('vrays').style.transform=`rotate(${t*5}deg)`;
+ const bdp=P(t,LT('verse',0)-0.1,LT('verse',0)+0.4);
+ $('vbadge').style.opacity=cl(bdp*3,0,1); $('vbadge').style.transform=`translateX(-50%) scale(${L(2.2,1,eback(bdp))})`;
+ [['vl1',1,0,0.55],['vl2',1,0.5,1.0],['vl3',2,0,0.5],['vl4',2,0.5,1.0]].forEach(([id,li,a,b])=>{
+  const el=$(id),ch=el.children,t0=LT('verse',li),dur=LE('verse',li)-t0,n=ch.length;
+  for(let k=0;k<n;k++){const ts=t0+dur*(a+(b-a)*k/n)-0.05;const q=P(t,ts,ts+0.28);
+   ch[k].style.opacity=q; ch[k].style.transform=`translateY(${(1-eo(q))*30}px) scale(${L(1.4,1,eo(q))})`; ch[k].style.filter=`blur(${(1-q)*6}px)`}});
+ const lnp=eo(P(t,LT('verse',2)-0.3,LT('verse',2)+0.3)); $('vline').style.transform=`scaleX(${lnp})`; $('vline').style.opacity=lnp;
+ const fp=P(t,LE('verse',2)+0.3,LE('verse',2)+0.9); $('vfoot').style.opacity=fp; $('vfoot').style.transform=`translateY(${(1-eo(fp))*30}px)`;
+ // kicker
+ const T_B=SC('bless').start, LB=LT('bless',0);
+ const bp2=eio(P(t,T_B-0.25,T_B+0.35)); const be=$('bless'); be.style.display=t>T_B-0.3?'block':'none'; be.style.opacity=bp2;
+ $('brays').style.transform=`rotate(${-t*12}deg) scale(${1+0.05*Math.sin(t*4)})`;
+ [['bl1',0],['bl2',0.35]].forEach(([id,off])=>{[...$(id).children].forEach((c,i,arr)=>{const q=P(t,LB-0.1+off+i*0.035,LB+0.25+off+i*0.035);const e=eback(q);
+  const wob=Math.sin((t-LB)*7+i*0.6)*6*P(t,LB+1.0,LB+1.3);
+  c.style.opacity=cl(q*3,0,1); c.style.transform=`translateY(${(1-e)*-160+wob}px) scale(${L(2.4,1,e)}) rotate(${(1-q)*(i%2?20:-20)}deg)`})});
+ // kicker
+ $('kick').style.opacity=win(t,0.3,T_END,0.5,0.4); $('kick').style.transform=`translateX(${(1-eo(P(t,0.3,0.9)))*-500}px)`;
+ // ---------- fx canvas
+ const cv=$('fx'),ctx=cv.getContext('2d'); ctx.clearRect(0,0,1920,1080);
+ if(t<T_I+0.4){ // stars & motes
+  const sa=1-dawn*0.9;
+  for(let i=0;i<90;i++){const x=R(i,1)*1920,y=R(i,2)*620;const tw=0.5+0.5*Math.sin(t*(2+R(i,3)*4)+i);star(ctx,x,y,2+R(i,4)*5,sa*tw*0.9,'#fff')}
+  for(let i=0;i<40;i++){const x=R(i,5)*1920+Math.sin(t+i)*20;const y=1080-((R(i,6)*1200+t*(40+R(i,7)*60))%1200);ctx.globalAlpha=dawn*0.6;ctx.fillStyle='#ffe2a0';ctx.beginPath();ctx.arc(x,y,2+R(i,8)*4,0,7);ctx.fill()}
+ }
+ // label sparkle bursts
+ DT.forEach((d,j)=>{const p=P(t,d+0.15,d+1.0);if(p<=0||p>=1)return;const e=$('lab'+j);
+  const m=new DOMMatrix(getComputedStyle(e).transform);const cx0=m.e+120,cy0=m.f+40;
+  for(let i=0;i<14;i++){const a=R(i,j+20)*6.28,r=eo(p)*(120+R(i,j+30)*120);star(ctx,cx0+Math.cos(a)*r,cy0+Math.sin(a)*r,10+R(i,j)*10,(1-p),i%2?'#ffd34d':'#fff')}});
+ if(t>T_T-0.2){ // floating hearts
+  const al=cl(wp*2,0,1); const c2=$('fx2').getContext('2d'); c2.clearRect(0,0,1920,1080);
+  for(let i=0;i<34;i++){const sp=60+R(i,11)*90;const y=1180-((R(i,12)*1300+(t-T_T)*sp)%1300);const x=R(i,13)*1920+Math.sin(t*1.3+i)*30;
+   heart(c2,x,y,20+R(i,14)*40,Math.sin(t+i)*0.3,HC[i%5],al*0.6)}
+  // bursts
+  [[LT('thanks',CFG.bigIdx),1290,700,60],[T_END,960,560,70],[LT('bless',0)+0.2,1120,420,110],[LT('bless',0)+0.6,1120,620,80]].forEach(([tb,bx,by,n],q)=>{const p=P(t,tb,tb+1.6);if(p<=0||p>=1)return;
+   for(let i=0;i<n;i++){const a=R(i,40+q)*6.28,v=500+R(i,41+q)*900;const tt=p*1.6;
+    const x=bx+Math.cos(a)*v*eo(p)*0.9,y=by+Math.sin(a)*v*eo(p)*0.7+tt*tt*260;
+    if(i%3==0) star(ctx,x,y,12+R(i,43)*12,1-p,'#ffd34d'); else heart(ctx,x,y,26+R(i,42+q)*40,a,HC[i%5],1-p*p)}});
+ }
+ // ---------- subtitles
+ let sub=null;
+ TL.forEach(s=>s.lines.forEach((l,li)=>{if((s.id=='verse'&&li>0)||s.id=='bless')return;if(t>=l.t-0.08&&t<l.e+0.3)sub=l}));
+ const se=$('sub'); if(sub){se.style.display='block';se.textContent=sub.text;se.style.opacity=win(t,sub.t-0.08,sub.e+0.3,0.12,0.15)}else se.style.display='none';
+ // ---------- flash / fade
+ let fl=0; [T_I+0.05,T_T+0.1].forEach(x=>{fl=Math.max(fl,0.75*(1-P(t,x-0.05,x+0.4))*P(t,x-0.1,x-0.05))});
+ DT.slice(1).forEach(x=>{fl=Math.max(fl,0.25*(1-P(t,x+0.05,x+0.35))*P(t,x,x+0.05))});
+ $('flash').style.opacity=fl;
+ $('fade').style.opacity=P(t,0,0)*0+ (1-P(t,0,0.6))*0 + P(t,TOTAL-0.6,TOTAL)*1;
+ $('fade').style.background=t<1?'#000':'#fff8f0';
+ if(t<0.6){$('fade').style.opacity=1-P(t,0,0.6);}
+ // shake on big thanks
+ const sk=(1-P(t,LT('thanks',CFG.bigIdx),LT('thanks',CFG.bigIdx)+0.4))*P(t,LT('thanks',CFG.bigIdx)-0.01,LT('thanks',CFG.bigIdx));
+ $('root').style.transform=`translate(${Math.sin(t*90)*10*sk}px,${Math.cos(t*77)*8*sk}px)`;
+};
+setTime(0);
+</script></body></html>
