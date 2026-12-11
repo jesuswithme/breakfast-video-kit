@@ -1,14 +1,14 @@
 # 아침잔치 감사 영상 프로젝트
 
 새벽기도회 후 아침 식사(아침잔치)를 섬겨 주신 분들께 아바타가 감사 인사를 전하는 **유튜브용 모션그래픽 영상**을 만드는 프로젝트입니다.
-사용자는 보통 **음식 포스터 이미지 1장**("오늘의 아침" 포스터)만 준다. 아바타는 키트에 기본으로 들어 있는 **여성 아바타**(`assets/avatar_female_cut.png`)를 쓴다. 포스터를 받으면 질문하지 말고 한 문장으로 무엇을 만들지 말한 뒤 바로 아래 절차대로 만든다.
-아바타 이미지를 함께 주면 그 이미지를 쓰고, "남성"이라고만 하면 `assets/avatar_male_cut.png`를 쓴다.
+사용자는 보통 **음식 포스터 이미지 1장**("오늘의 아침" 포스터)만 준다. 아바타는 키트에 기본으로 들어 있는 **예수님 아바타**(`assets/avatar_jesus_cut.png`)를 쓴다. 포스터를 받으면 질문하지 말고 한 문장으로 무엇을 만들지 말한 뒤 바로 아래 절차대로 만든다.
+아바타 이미지를 함께 주면 그 이미지를 쓰고, "여성"이라고 하면 `assets/avatar_female_cut.png`, "남성"이라고 하면 `assets/avatar_male_cut.png`를 쓴다.
 
 ## 기본 요청 (사용자가 매번 쓰던 프롬프트 — 따로 말하지 않아도 항상 적용)
 
 > 첨부한 이미지들을 분석하여 이에 맞는 영상을 모션 그래픽 디자인을 이용해서 만들어줘.
 > 유튜브 영상으로 만들거니까 다이나믹하게 부탁해.
-> 새벽기도회 후 아침 식사를 제공한 분에게 아바타(여성)가 감사하는 마음을 전하고 싶어.
+> 새벽기도회 후 아침 식사를 제공한 분에게 아바타(예수님)가 감사하는 마음을 전하고 싶어.
 > 나레이션은 TopView를 이용해.
 > BGM은 이 대화창에서 사용한 것을 그대로 사용해줘.
 > 마지막에는 성경말씀으로 마무리해줘.
@@ -19,7 +19,7 @@
 | 항목 | 기본값 | 바뀌는 경우 |
 |---|---|---|
 | 화면 | 1920×1080, 30fps, MP4 | — |
-| 아바타 | **기본 내장 여성 아바타** (`assets/avatar_female_cut.png`, 원본 `avatar_female_original.png`) — 사용자가 따로 주지 않아도 됨 | 사용자가 "남성"이라 하면 `avatar_male_cut.png`, 새 아바타 이미지를 주면 그것 사용 |
+| 아바타 | **기본 내장 예수님 아바타** (`assets/avatar_jesus_cut.png`, 원본 `jesus.png`) — 사용자가 따로 주지 않아도 됨 | 사용자가 "여성"이라 하면 `avatar_female_cut.png`, "남성"이라 하면 `avatar_male_cut.png`, 새 아바타 이미지를 주면 그것 사용 |
 | 나레이션 | TopView TTS, 여성 음성 **Eunji** (`voiceId: kKTntBsdDuheAZ0N6LTEVkDrAlQL7icT`), 부드러운 "~해요" 말투 | 남성이면 `topview_list_voices`(language `ko`)에서 남성 음성 선택, "~습니다" 말투로 전 줄 새로 생성 |
 | BGM | **`assets/bgm1.mp3` (고정, 약 207초 어쿠스틱 팝)** — 다른 곡 생성·다운로드 금지 | 사용자가 다른 곡을 줄 때만 교체 |
 | 말씀 | 잠언 11:25 | 사용자가 다른 말씀을 주면 verse 줄과 config.verse 교체(장·절 숫자는 한글로 읽기) |
@@ -34,8 +34,10 @@ CLAUDE.md
 assets/
   bgm1.mp3                 고정 BGM
   fonts/                   Jua, Gaegu, BlackHanSans
-  avatar_female_cut.png    기본 여성 아바타(배경 제거 완료, 595×1290) ← 기본값
-  avatar_female_original.png  위 아바타 원본
+  avatar_jesus_cut.png     기본 예수님 아바타(배경 제거 완료, 1104×1347) ← 기본값
+  jesus.png                위 아바타 원본
+  avatar_female_cut.png    여성 아바타(배경 제거 완료, 595×1290)
+  avatar_female_original.png  여성 아바타 원본
   avatar_male_cut.png      남성 아바타(배경 제거 완료, 508×1207)
   tts_fixed_eunji/         매번 같은 문장 → 재사용(크레딧 절약, 받아쓰기 검증 완료)
 tools/                     템플릿·스크립트 (new_job.sh가 작업 폴더로 복사)
@@ -56,7 +58,8 @@ jobs/bt_MMDD/              영상별 작업 폴더
 
 ### 1. 작업 폴더 만들기
 ```bash
-bash tools/new_job.sh MMDD <포스터 경로>                   # 기본: 내장 여성 아바타 (포스터만 있으면 됨)
+bash tools/new_job.sh MMDD <포스터 경로>                   # 기본: 내장 예수님 아바타 (포스터만 있으면 됨)
+bash tools/new_job.sh MMDD <포스터 경로> female            # 내장 여성 아바타
 bash tools/new_job.sh MMDD <포스터 경로> male              # 내장 남성 아바타
 bash tools/new_job.sh MMDD <포스터 경로> female <아바타 경로>  # 새 아바타 이미지를 줬을 때
 cd jobs/bt_MMDD && python3 prep.py                         # IMG(포스터 크기), AVATAR 크기 출력
